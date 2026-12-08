@@ -1,7 +1,6 @@
 package com.strandls.nakshaintegrator.controllers;
 
 import java.io.ByteArrayInputStream;
-import java.util.ArrayList;
 
 import jakarta.inject.Inject;
 import jakarta.ws.rs.DefaultValue;
@@ -74,7 +73,7 @@ public class GeoserverIntegratorController {
 			if (file.length > 0) {
 				return Response.ok(new ByteArrayInputStream(file)).build();
 			} else {
-				return Response.status(Response.Status.BAD_REQUEST).entity("Tiles not found").build();
+				return Response.status(Response.Status.BAD_REQUEST).build();
 			}
 		} catch (Exception e) {
 			return Response.status(Status.BAD_REQUEST).build();
